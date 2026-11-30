@@ -7,6 +7,8 @@
 ![LTP](https://img.shields.io/badge/LTP-3-4B556)
 ![IA / LLM](https://img.shields.io/badge/IA-LLM-6E40C9)
 
+![img](/public/print.png)
+
 </div>
 
 ## Resumo do projeto
