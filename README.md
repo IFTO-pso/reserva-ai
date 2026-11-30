@@ -1,10 +1,33 @@
-# Reserva AI
+<div align="center" style="text-align: center;">
 
-Sistema interno para a equipe responsável **cadastrar, consultar, alterar e remover equipamentos** e **reservá-los em datas e horários específicos**, localizando rapidamente as informações básicas e a situação atual de cada item.
+# Reserva AI — projeto didático
 
-## Funcionalidades
+![PHP](https://img.shields.io/badge/PHP-8.0%2B-777BB4?logo=php&logoColor=white)
+![Laravel](https://img.shields.io/badge/Laravel-9.x-FF2D20?logo=laravel&logoColor=white)
+![LTP](https://img.shields.io/badge/LTP-3-4B556)
+![IA / LLM](https://img.shields.io/badge/IA-LLM-6E40C9)
 
-**Equipamentos**
+</div>
+
+## Resumo do projeto
+
+O Reserva AI é um projeto didático da disciplina **Linguagens e Técnicas de Programação III**, voltado ao estudo do desenvolvimento de aplicações com **Laravel**, arquitetura **MVC** e apoio de inteligência artificial.
+
+A aplicação exemplifica um sistema interno para a equipe responsável cadastrar, consultar, alterar e remover equipamentos e reservá-los para datas e horários específicos. O projeto permite estudar desde a definição de requisitos até a implementação, os testes e a revisão do resultado.
+
+O documento de especificação apresenta um exemplo inicial centrado no cadastro de equipamentos. A aplicação aqui desenvolvida amplia esse escopo com reservas e suas regras de negócio; para entender as decisões tomadas durante o desenvolvimento, consulte também o histórico.
+
+## Objetivos de aprendizagem
+
+- Identificar requisitos funcionais, não funcionais e regras de negócio.
+- Relacionar models, views, controllers, rotas e migrations em uma aplicação Laravel.
+- Preparar contexto, restrições e critérios de aceitação para solicitar apoio de IA.
+- Revisar as sugestões da IA e verificar o comportamento com testes e inspeção da aplicação.
+- Comparar a especificação com o código e registrar decisões ou diferenças de escopo.
+
+## Principais requisitos e funcionalidades
+
+### Equipamentos
 
 - Listagem com nome, número de patrimônio, categoria e situação (com aviso de lista vazia), busca por nome/patrimônio e filtro por situação.
 - Cadastro, consulta, edição e exclusão (com página de confirmação).
@@ -15,9 +38,9 @@ Sistema interno para a equipe responsável **cadastrar, consultar, alterar e rem
 - Um equipamento com reservas futuras ou em andamento não pode mudar para manutenção/fora de uso até que elas sejam canceladas.
 - Um equipamento com qualquer histórico de reservas (inclusive canceladas) não pode ser excluído; use a situação "Fora de uso".
 
-**Reservas**
+### Reservas
 
-- Cada reserva tem equipamento, nome do responsável, início e fim.
+- Listagem, cadastro e consulta de reservas. Cada reserva tem equipamento, nome do responsável, início e fim.
 - Somente equipamentos com situação Disponível podem ser reservados.
 - O início não pode estar no passado e o fim deve ser posterior ao início.
 - Períodos sobrepostos para o mesmo equipamento são recusados; reservas consecutivas são permitidas (o fim é exclusivo: uma reserva até 10:00 não conflita com outra a partir de 10:00).
@@ -25,12 +48,37 @@ Sistema interno para a equipe responsável **cadastrar, consultar, alterar e rem
 - Estados exibidos: Futura, Em andamento, Encerrada e Cancelada.
 - Todos os horários usam o fuso `America/Sao_Paulo` (entrada, armazenamento e exibição).
 
-**Segurança**
+### Requisitos não funcionais e segurança
 
+- A interface deve funcionar em navegadores atuais, em computadores e celulares, e apresentar mensagens de validação claras.
+- A situação dos equipamentos e o estado das reservas são apresentados com texto e ícone, não apenas com cor.
 - Todos os formulários usam proteção CSRF do Laravel (`@csrf`) e todas as entradas são validadas no servidor.
 - Valores informados pelos usuários são exibidos com escape padrão do Blade (`{{ }}`).
 - Reservas, mudanças de situação, exclusões e cancelamentos bloqueiam a linha do equipamento (`SELECT ... FOR UPDATE`) dentro de uma transação, evitando reservas sobrepostas em requisições simultâneas.
 - **Não há login.** O sistema é destinado ao uso interno: qualquer pessoa com acesso à aplicação pode executar todas as operações. Publique-o apenas em rede interna/restrita.
+
+## Materiais didáticos e referências
+
+- [Documento de especificação — exemplo de reserva de equipamentos](<Cópia de TEMPLATE_LTP3_DOCUMENTAÇÃO.md>): apresenta o problema, os requisitos do cadastro, requisitos técnicos e ideias futuras. Use-o como ponto de partida e compare-o com as funcionalidades atuais descritas acima.
+- [IA no desenvolvimento de software: práticas de engenharia, preparação do prompt e Spec-Driven Development](<IA NO DESENVOLVIMENTO DE SOFTWARE_ Práticas de engenharia, preparação do prompt e Spec-Driven Development.md>): material de apoio sobre XP, TDD, preparação de prompts, SDD e supervisão humana. Inclui um modelo de prompt e referências para aprofundamento.
+- [Histórico de desenvolvimento](HISTORICO-DESENVOLVIMENTO.md): registra o prompt original, decisões, etapas e verificações relatadas durante a construção. Os resultados e pendências ali descritos correspondem àquele momento, não substituindo uma nova execução dos testes.
+
+### Sugestão de estudo
+
+1. Leia a especificação e identifique o problema, os requisitos e o que ficou fora do escopo inicial.
+2. Leia o material sobre IA e observe como contexto, critérios de aceitação e restrições tornam um prompt verificável.
+3. Examine o prompt e as decisões no histórico; compare-os com os requisitos atuais e a implementação.
+4. Configure e execute a aplicação. Experimente um cadastro válido, um patrimônio duplicado e reservas com períodos sobrepostos e consecutivos.
+5. Analise e execute os testes disponíveis; para uma melhoria proposta, defina requisitos e critérios de aceitação antes de pedir apoio à IA. Revise e teste as alterações.
+
+> A IA é uma ferramenta de apoio: a equipe continua responsável por decisões, revisão, segurança e validação. Não inclua senhas, tokens ou dados sensíveis em prompts.
+
+## Tecnologias
+
+- PHP e Laravel 9, com Eloquent e Blade.
+- MySQL com InnoDB para persistência.
+- Tailwind CSS 3 e Laravel Mix para os estilos e assets.
+- Composer, Node.js e npm para gerenciamento de dependências e compilação.
 
 ## Pré-requisitos
 
@@ -99,14 +147,19 @@ Acesse <http://localhost:8000>. A página inicial redireciona para a lista de eq
 Os testes que usam o banco **apagam e recriam as tabelas** (`RefreshDatabase`). Use sempre um banco MySQL exclusivo para testes, nunca o banco de uso.
 
 1. Crie um banco exclusivo, por exemplo `reserva_ai_test`, com um usuário restrito a ele.
-2. Copie o exemplo e preencha a conexão (o arquivo `.env.testing` é ignorado pelo Git):
+2. Copie o exemplo (o arquivo `.env.testing` é ignorado pelo Git):
 
    ```powershell
    copy .env.testing.example .env.testing
+   ```
+
+3. Edite o `.env.testing` e configure a conexão para o banco exclusivo de testes. Confirme especialmente `DB_DATABASE`, `DB_USERNAME` e `DB_PASSWORD` antes de continuar. Gere a chave:
+
+   ```powershell
    php artisan key:generate --env=testing
    ```
 
-3. Execute:
+4. Execute:
 
    ```powershell
    php artisan test
@@ -119,17 +172,26 @@ Os testes que usam o banco **apagam e recriam as tabelas** (`RefreshDatabase`). 
    php artisan test tests/Feature/SegurancaFormulariosTest.php
    ```
 
-## Estrutura
+## Arquitetura e estrutura
 
-| Camada | Arquivos |
+No MVC, os **models** representam os dados e suas regras; os **controllers** recebem requisições e coordenam as operações; e as **views** apresentam as informações. As rotas ligam as URLs aos controllers, enquanto as migrations definem a estrutura do banco.
+
+| Parte | Onde estudar |
 | --- | --- |
-| Models | `app/Models/Equipamento.php`, `app/Models/Reserva.php` |
-| Migrations | `database/migrations/*_criar_tabela_equipamentos.php`, `*_criar_tabela_reservas.php` |
-| Controllers | `app/Http/Controllers/EquipamentoController.php`, `ReservaController.php` |
-| Rotas | `routes/web.php` |
-| Views | `resources/views/layouts`, `equipamentos`, `reservas`, `parciais` |
-| Estilos | `resources/css/app.css`, `tailwind.config.js`, `webpack.mix.js` |
-| Traduções | `lang/pt_BR` |
+| Models | [`app/Models/Equipamento.php`](app/Models/Equipamento.php), [`app/Models/Reserva.php`](app/Models/Reserva.php) |
+| Migrations | [`database/migrations/`](database/migrations/) |
+| Controllers | [`app/Http/Controllers/EquipamentoController.php`](app/Http/Controllers/EquipamentoController.php), [`ReservaController.php`](app/Http/Controllers/ReservaController.php) |
+| Rotas | [`routes/web.php`](routes/web.php) |
+| Views | [`resources/views/`](resources/views/) — layouts, equipamentos, reservas e parciais |
+| Estilos e compilação | [`resources/css/app.css`](resources/css/app.css), [`tailwind.config.js`](tailwind.config.js), [`webpack.mix.js`](webpack.mix.js) |
+| Traduções | [`lang/pt_BR/`](lang/pt_BR/) |
+| Testes | [`tests/Unit/`](tests/Unit/), [`tests/Feature/`](tests/Feature/) |
+
+Para acompanhar um fluxo, comece em uma rota de [`routes/web.php`](routes/web.php), identifique o método do controller e veja como ele usa o model e retorna uma view.
+
+## Possíveis evoluções
+
+Como exercícios ou trabalhos futuros, a equipe pode avaliar autenticação e permissões, empréstimo e devolução, histórico de alterações, filtro por categoria e exportação de inventário. Essas ideias não estão implementadas. O filtro por **situação**, citado como ideia futura no documento inicial, já existe na aplicação. Antes de implementar uma evolução, definam seu escopo, regras e critérios de aceitação.
 
 ## Identidade visual
 
