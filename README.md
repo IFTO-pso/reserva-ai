@@ -1,6 +1,6 @@
 <div align="center" style="text-align: center;">
 
-# Reserva AI — projeto didático
+# Reserva AI — Projeto Didático
 
 ![PHP](https://img.shields.io/badge/PHP-8.0%2B-777BB4?logo=php&logoColor=white)
 ![Laravel](https://img.shields.io/badge/Laravel-9.x-FF2D20?logo=laravel&logoColor=white)
