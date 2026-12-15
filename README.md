@@ -191,9 +191,25 @@ No MVC, os **models** representam os dados e suas regras; os **controllers** rec
 
 Para acompanhar um fluxo, comece em uma rota de [`routes/web.php`](routes/web.php), identifique o método do controller e veja como ele usa o model e retorna uma view.
 
-## Possíveis evoluções
+## Planejamento de ideias futuras
 
-Como exercícios ou trabalhos futuros, a equipe pode avaliar autenticação e permissões, empréstimo e devolução, histórico de alterações, filtro por categoria e exportação de inventário. Essas ideias não estão implementadas. O filtro por **situação**, citado como ideia futura no documento inicial, já existe na aplicação. Antes de implementar uma evolução, definam seu escopo, regras e critérios de aceitação.
+As ideias abaixo vêm do backlog do [documento de especificação](<Cópia de TEMPLATE_LTP3_DOCUMENTAÇÃO.md>) e **não estão implementadas**. O filtro por **situação**, citado no backlog, já existe na aplicação. Cada item é um ponto de partida: antes de codificar, definam requisitos e critérios de aceitação, e escrevam os testes junto com a implementação.
+
+| # | Ideia | Objetivo | Planejamento sugerido | Onde mexer | Dificuldade |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Filtro por categoria | Listar equipamentos de uma categoria (Informática, Audiovisual, Ferramentas, Outros). | Adicionar o parâmetro `categoria` na busca da listagem, combinável com busca e situação; incluir o campo no formulário de filtros; manter o filtro na paginação/links. | `EquipamentoController`, `resources/views/equipamentos/` | Baixa |
+| 2 | Histórico de alterações | Registrar quem/quando/o quê mudou em equipamentos (cadastro, edição, mudança de situação). | Criar migration e model de log (equipamento, campo, valor antigo e novo, data); gravar no controller dentro da mesma transação; exibir o histórico na consulta do equipamento. | Nova migration/model, `EquipamentoController`, view de consulta | Média |
+| 3 | Exportação de inventário | Baixar a lista de equipamentos em CSV. | Criar rota e método que respeite os filtros atuais; gerar o CSV em streaming com cabeçalho em português e codificação UTF-8; manter zeros à esquerda do patrimônio. | `routes/web.php`, `EquipamentoController`, botão na listagem | Média |
+| 4 | Empréstimo e devolução | Registrar a retirada e a devolução de um equipamento reservado. | Definir regras (quem pode retirar, retirada só dentro da reserva, devolução com data/hora e observação); adicionar campos ou tabela de empréstimos ligada à reserva; novos estados (Retirada, Devolvida, Atrasada); atualizar a ocupação do equipamento. | Migration, `Reserva`, `ReservaController`, views de reservas | Alta |
+| 5 | Autenticação e permissões por perfil | Restringir o acesso e as operações (ex.: administrador e usuário comum). | Usar o scaffolding de autenticação do Laravel (Breeze); criar o campo de perfil; proteger as rotas com middleware e policies; definir o que cada perfil pode fazer; associar a reserva ao usuário. Atualizar a seção de segurança do README, hoje sem login. | `routes/web.php`, middleware/policies, migrations, views | Alta |
+
+### Como dar continuidade
+
+1. Escolham uma ideia (recomenda-se começar pelas de dificuldade baixa/média) e abram uma *issue* ou *branch* para ela.
+2. Escrevam o escopo, as regras de negócio e os critérios de aceitação; se usarem IA, incluam esse contexto no prompt.
+3. Sigam a ordem Model → Migration → Controller → View, como no [histórico](HISTORICO-DESENVOLVIMENTO.md).
+4. Adicionem testes em [`tests/Feature/`](tests/Feature/) ou [`tests/Unit/`](tests/Unit/) e executem `php artisan test` (com o banco de testes exclusivo).
+5. Revisem o resultado, atualizem este README (requisitos e esta seção) e registrem decisões e diferenças de escopo.
 
 ## Identidade visual
 
